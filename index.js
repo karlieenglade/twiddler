@@ -3,6 +3,20 @@ $(() => {
   const $tweetsDiv = $('<div class="tweets"></div>'); //tweets section
   $page.append($tweetsDiv); //tweets section added to page
 
+  //button for refresh to show new tweets 
+    //should be at top of list of tweets
+  let button = $('<button></button') // creating the element
+  .attr('id', 'new-tweets-button') // sets the id
+  .text('Refresh'); // text on the button
+  //then make the button functional
+  button.on('click', () => {
+    //refreshes the page, loads ONLY new tweets
+    //so, when button is clicked, page clears then reloads with new tweets
+    addNewTweets(); //works but keeps old tweets!! adds to them 
+    //after i figure this out, then PREPEND? button to body 
+  })
+  $('body').prepend(button); // ^^
+
   function addNewTweets(){
     //streams.home is originally empty array
     const $tweets = streams.home.map((tweet) => { 
@@ -12,25 +26,36 @@ $(() => {
     //tweet is object (in data-gen.js) with props: user, message
     //text is "@user: message"
     //making username link
-    let link = $('<a></a>')
-    .attr('href', `#${tweet.user}`) // <--  // streams.users[user] // link to users' tweets
-    .text(`@${tweet.user}`); // text of the link
+    let username = $('<a></a>')
+    .attr('href', `#${tweet.user}`) //users[tweet.user] // + home button, refresh button should work
+    .text(`@${tweet.user}`); // text of the link @username
+    //make username show tweets only by username when clicked
+      //on click, filter to show only tweet.user's tweets
 
-    $tweet.append(link)
-    .append(`: ${tweet.message}`)
-    .append(tweet.created_at);
+    //message needs own class "message"
+    let message = $('<div></div>').addClass('message').text(tweet.message);
+
+    //if i have tweet.created_at, convert with moment(), if not, it's rn
+    let createdAt = tweet.created_at ? moment(tweet.created_at) : moment();
+    //timestamp will need its own tag w/ class TIMESTAMP.    use moment.js
+    let time = $('<div></div>').addClass('timestamp'); // or $('div class="timestamp"></div>');  ??
+    //then making the text of time set to the createdAt time 
+    time.text(createdAt
+      //and using moment.js's format method to show time in correct format  
+      .format('MMMM Do YYYY, h:mm:ss a'));
+    //the human-friendly way "10 min ago" should have its own tag time-since-posted <--no, see below
+    let timeSince = $('<div></div>')
+    .addClass('humanFriendlyTimestamp') // <-- test checks for this, not "time-since-posted" like instructions say
+    // using moment.js fromNow method to show time like "__ minutees ago"
+    .text('(' + createdAt.fromNow() + ')');
+
+    //append the the username, message, and timestamp to the tweet
+    $tweet.append(username, ":")
+    .append(message)
+    .append(time, timeSince);
 
       
-    // let username = $('a').attr('href', users.user);
-    // let username = $('a').attr('href', `"${streams.users[user]}"`); //tweet.user
-    const text = `@${tweet.user}: ${tweet.message} ` + `${tweet.created_at}`; // will have to change
-    // $('a').attr('href', tweet.user)
-    // username will need its own tag NEEDS TO BE A LINK <a>
-    // let username = $('a').attr('href', streams.users.user); //tweet.user
-    //message will need its own tag
-    let message = $('<p>').text(tweet.message);
-        //timestamp will need its own tag ADD TIMESTAMP. use moment.js
-          //the human-friendly way "10 min ago" should have its own tag time-since-posted
+    // const text = `@${tweet.user}: ${tweet.message} ` + `${tweet.created_at}`; // will have to change
       
     //here, text is being made the text content/value of $tweet
     // $tweet.text(text);
@@ -42,4 +67,9 @@ $(() => {
   } 
   //call function
   addNewTweets(); //so the page loads
+
+
+  //allow the user to tweet. using writeTweet() in data-generator.js
+  
+
 });
