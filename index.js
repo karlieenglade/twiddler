@@ -3,34 +3,31 @@ $(() => {
   const $tweetsDiv = $('<div class="tweets"></div>'); //tweets section
   $page.append($tweetsDiv); //tweets section added to page
 
-  //button for refresh to show new tweets 
-    //should be at top of list of tweets
-  let button = $('<button></button') // creating the element
-  .attr('id', 'new-tweets-button') // sets the id
-  .text('Refresh'); // text on the button
-  //then make the button functional
-  button.on('click', () => {
-    //refreshes the page, loads ONLY new tweets
-    //so, when button is clicked, page clears then reloads with new tweets
-    addNewTweets(); //works but keeps old tweets!! adds to them 
-    //after i figure this out, then PREPEND? button to body 
-  })
-  $('body').prepend(button); // ^^
-
+  //addNewTweets() needs to only add NEW tweets every time it is called
   function addNewTweets(){
-    //streams.home is originally empty array
+  
+    //streams.home is an array
     const $tweets = streams.home.map((tweet) => { 
     // ALL OF THIS IS HAPPENING IN/TO streams.home ARRAY 
-    //making tweet class 
+    //making tweet class. object (in data-gen.js) with props: user, message
     const $tweet = $('<div class="tweet"></div>');
-    //tweet is object (in data-gen.js) with props: user, message
-    //text is "@user: message"
-    //making username link
+
+    
+      
+  
+
+      //making username link
     let username = $('<a></a>')
     .attr('href', `#${tweet.user}`) //users[tweet.user] // + home button, refresh button should work
-    .text(`@${tweet.user}`); // text of the link @username
-    //make username show tweets only by username when clicked
-      //on click, filter to show only tweet.user's tweets
+    .text(`@${tweet.user}`) // text of the link @username
+    .on('click', function() { 
+      //streams.home is filled with tweet objects that each have a user, message, and timestamp key
+      // so we can filter through it and get only the current user's tweets
+      let $userTweets = streams.home.filter(tweetObj => {
+        return tweetObj.user === tweet.user}); //array of only the tweetObjs by that user
+          // ahhhhhhhhh
+    })
+    
 
     //message needs own class "message"
     let message = $('<div></div>').addClass('message').text(tweet.message);
@@ -54,19 +51,36 @@ $(() => {
     .append(message)
     .append(time, timeSince);
 
-      
     // const text = `@${tweet.user}: ${tweet.message} ` + `${tweet.created_at}`; // will have to change
       
     //here, text is being made the text content/value of $tweet
     // $tweet.text(text);
     
     return $tweet;
-  });
+  }); // end of map on streams.users 
+  console.log($tweets.length); // 11
 
   $tweetsDiv.append($tweets); //$tweets is added to tweets section
-  } 
+  } // end of addNewTweet()
+
   //call function
-  addNewTweets(); //so the page loads
+  addNewTweets(); //so the page loads .. delete this line later?
+
+  //button for refresh to show new tweets 
+    //should be at top of list of tweets
+  let button = $('<button></button') // creating the element
+  .attr('id', 'new-tweets-button') // sets the id
+  .text('Refresh'); // text on the button
+  //then make the button functional
+  button.on('click', () => {
+    //refreshes the page, loads ONLY new tweets
+    //so, when button is clicked, page clears then reloads with new tweets
+    // $tweetsDiv.empty(); // ??
+    
+    addNewTweets(); //works but keeps old tweets!! adds to them 
+    //after i figure this out, then PREPEND? button to body 
+  })
+  $('body').prepend(button); // ^^
 
 
   //allow the user to tweet. using writeTweet() in data-generator.js
