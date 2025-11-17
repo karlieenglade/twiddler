@@ -17,11 +17,11 @@
     <style>
       :root {
         color-scheme: light;
-        font-family: 'Montserrat', sans-serif;
+        font-family: "Comic Sans MS", sans-serif;
         font-size: 16px;
       }
       :root * {
-        font-family: 'Montserrat', sans-serif;
+        font-family: "Comic Sans MS", sans-serif;
         font-size: 16px;
       }
       @media (prefers-color-scheme: dark) {
@@ -29,9 +29,77 @@
           color-scheme: dark;
         }
       }
+      body{
+        background-color: #8ea604
+      }
+      .tweets{
+        background-color:#ec9f05;
+        /* height: 100%; */
+        margin: 0;
+        display: grid;
+        justify-content: center;
+        /* align-items: center; */
+        border-radius:50px;
+      }
+      .tweet{
+        background-color:#f5bb00;
+        border-radius: 50px;
+        padding: 20px;
+      }
+      .tweet-form {
+        background-color: #bf3100;
+        height: 100%;
+        margin: 0;
+        display: grid;
+        justify-content: center;
+        align-items: center;
+        border-radius:50px;
+        
+      }
+      #message-input{
+        border-radius: 50px;
+      }
+      
+      #wrapper{
+        /* width: 800px;
+        margin: 0 auto; */
+      }
+      #new-tweets-button{
+        background-color:#d76a03;
+        border-radius: 50px;
+        padding: 10px;
+      }
+      html, body {
+        height: 100%;
+        margin: 0;
+        display: grid;
+        justify-content: center;
+        align-items: center;
+      } 
+      .username{
+        background-color: #ec9f05;
+        border-radius: 50px;
+      }
+      header{
+        background-color:#bf3100;
+        padding: 30px;
+        margin: auto;
+        border-radius: 50px;
+      
+      }
+     
+      
+    
+
     </style>
   </head>
   <body>
+    <header>
+      <h1>Twiddler</h1>
+    </header>
     <div id="all-contents"></div>
+    <!-- <div id="wrapper"> -->
+    
+    </div>
   </body>
 </html>
