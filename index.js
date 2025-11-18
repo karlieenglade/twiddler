@@ -63,18 +63,15 @@ $(() => {
   //addNewTweets() needs to only add NEW tweets every time it is called
   function addNewTweets(){
     //streams.home is an array
-    // slicing the next 10 tweet objs in streams.home
-    const $tweets = streams.home.map(tweet => {
-      $tweetsDiv.prepend(makeTweet(tweet));
-
-    });
+    // slicing the next tweets s
+    const $tweets = streams.home.slice(lastTweetIndex);
     //then adding each tweet to entire tweets container/div, after it get proper tags from makeTweet()
-    // $tweets.forEach(tweet => {
-    //   //and append the proper new tweets to the entire tweets container $tweetsDiv
-    //   $tweetsDiv.prepend(makeTweet(tweet));
-    // });
+    $tweets.forEach(tweet => {
+      //and append the proper new tweets to the entire tweets container $tweetsDiv
+      $tweetsDiv.prepend(makeTweet(tweet));
+    });
 
-    lastTweetIndex += $tweets.length; // ? 
+    lastTweetIndex += $tweets.length;  
     // //BUT make sure it's 10+ new tweets every time  --- GOOD ---
     
     // const text = `@${tweet.user}: ${tweet.message} ` + `${tweet.created_at}`; // will have to change
