@@ -64,12 +64,15 @@ $(() => {
   function addNewTweets(){
     //streams.home is an array
     // slicing the next 10 tweet objs in streams.home
-    const $tweets = streams.home.slice(lastTweetIndex, lastTweetIndex + 10);
-    //then adding each tweet to entire tweets container/div, after it get proper tags from makeTweet()
-    $tweets.forEach(tweet => {
-      //and append the proper new tweets to the entire tweets container $tweetsDiv
+    const $tweets = streams.home.map(tweet => {
       $tweetsDiv.prepend(makeTweet(tweet));
+
     });
+    //then adding each tweet to entire tweets container/div, after it get proper tags from makeTweet()
+    // $tweets.forEach(tweet => {
+    //   //and append the proper new tweets to the entire tweets container $tweetsDiv
+    //   $tweetsDiv.prepend(makeTweet(tweet));
+    // });
 
     lastTweetIndex += $tweets.length; // ? 
     // //BUT make sure it's 10+ new tweets every time  --- GOOD ---
