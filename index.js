@@ -7,7 +7,7 @@ $(() => {
   //makes username (w/link), message, and timestamp correctly
   function makeTweet(tweetObj){
     //making tweet class. object with props: user, message, timestamp
-    const $tweet = $('<div class="tweet"></div>');
+    const $tweet = $('<div class="tweet"></div>'); 
 
     //making username link --- GOOD ---
     let username = $('<a></a>')
@@ -62,41 +62,21 @@ $(() => {
    // ^^^^ needs to change when user submits their own tweet !!! ****
   //addNewTweets() needs to only add NEW tweets every time it is called
   function addNewTweets(){
-  // to only add new tweets, the ones already on the page have to be removed
     //streams.home is an array
-
-    //map loops over the entire array but we don't need the entire array to add new tweets
-    //using maps keep the old tweets on the page (BAD)
-
-    //getting the tweets from lastTweetIndex and on. (start at 0) copy
-    const $tweets = streams.home.slice(lastTweetIndex);
-    //then we need to update this by reassigning lastTweetIndex
-      //by assigning it to length of streams.home, we are able to use that number
-        //as the slicing point on the next call, to only load NEW tweets
-          //since if length is 6, and then new tweets are added, 
-            //then we slice at 6, it returns an array of everything from
-              //index 6 and after, therefore excluding the previous tweets!
-    lastTweetIndex = streams.home.length;
-    //then need to isolate each new tweet
-    //then call makeTweet on each new tweet to be added so that username, message, and time is correct
+    // slicing the next 10 tweet objs in streams.home
+    const $tweets = streams.home.slice(lastTweetIndex, lastTweetIndex + 10);
+    //then adding each tweet to entire tweets container/div, after it get proper tags from makeTweet()
     $tweets.forEach(tweet => {
       //and append the proper new tweets to the entire tweets container $tweetsDiv
       $tweetsDiv.prepend(makeTweet(tweet));
     });
 
-    //BUT make sure it's 10+ new tweets every time  --- GOOD ---
-    //while the length of the array of tweets in class "tweet" is >10
-    let temp = $tweetsDiv.children('.tweet'); //made to variable
-    //removing everything after first 10 tweets
-    temp.slice(10).remove(); 
-    temp = $tweetsDiv.children('.tweet'); //then updating 
-
+    lastTweetIndex += $tweets.length; // ? 
+    // //BUT make sure it's 10+ new tweets every time  --- GOOD ---
+    
     // const text = `@${tweet.user}: ${tweet.message} ` + `${tweet.created_at}`; // will have to change
     //here, text is being made the text content/value of $tweet
     // $tweet.text(text);
-
-    //  console.log($tweets.length); // should always be >= 10
-    // $tweetsDiv.append($tweets); //$tweets is added to tweets section
   };  
 
   
@@ -116,7 +96,7 @@ $(() => {
     addNewTweets(); 
   });
   // add button to top of page
-  $page.prepend(button); // ^^
+  $page.prepend(button); 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -142,7 +122,6 @@ $(() => {
     // $formDivP.append('<label for="username-input">username:</label>'); 
     // $formDivP.append('<input id="username-input"><type="text"/>');
   //making label and textbox for submissions
-  
   $formDivP.append('<label for="message-input">message:</label>'); 
   $formDivP.append('<textarea id="message-input"></textarea>');
   //add button to form 
@@ -160,17 +139,13 @@ $(() => {
       let message = $('#message-input').val(); 
       // let username = window.visitor || "anon";
 
-    //getting the value of what a user submits
-    // let $retrieved = $('#msg').val();
-    // makeTweet takes a tweet object. we only have the tweetObj.message
-    // going to set username to visitor ?? or always "@anon" ? 
     // function addTweet(msg){
     //   let newTweet = {}; // ?
     //   newTweet.user = "anon", //making username
     //   newTweet.message = `${$retrieved}`; // setting the message. needs to be a string
     //   newTweet.created_at = ""; // ??????? how 
     // }
-    // streams.home.push(addTweet($retrieved)); // ? 
+    
     // function writeTweet(message){
       // window.visitor = "anon";
       // console.log(visitor); // "anon"
@@ -180,26 +155,20 @@ $(() => {
         message: message, 
         created_at: new Date()
       }
-      //push this tweet into streams.home. using given utility funcction
+      //push this tweet into streams.home. using given utility function
       //by calling addTweet(tweet) <-- takes the object that writeTweet creates
       addTweet(tweet);
-      //then need to update lastTweetIndex to the new length of streams.home
-      lastTweetIndex = streams.home.length;
+      //then need to update lastTweetIndex each time 
+      lastTweetIndex++;
       //then make the tweet to use it on the page with appropriate classes, etc
         //prepend to top of the tweets container $tweetsDiv
       $tweetsDiv.prepend(makeTweet(tweet)); // using makeTweet function created above
     // }
-    //call writeTweet($retrieved)
-    // writeTweet($retrieved); //should format tweet then pass it to makeTweet
+    
     //clearing the text box after clicking submit. tweet stays on page
     $('#message-input').val("");
   });
 
-  
-  
-  
-  //append submit button to $form
-  // $form.append($submitButton);
   //append form to page
   $page.append($form); //now i have form on page
 
